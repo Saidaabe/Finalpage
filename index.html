@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HiveLease | Bay Area Rentals & Roommates</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80' fill='%2314b8a6'>HL</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; }
+
+    /* Colors */
+    :root {
+      --teal: #14b8a6;
+      --purple: #8b5cf6;
+      --dark: #0f172a;
+      --gray: #64748b;
+      --light: #f8fafc;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 90vh;
+      background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,1)),
+        url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      transition: background 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #0f9e8e;
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--teal);
+      color: white;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+
+    .btn-purple:hover {
+      background: #7c3aed;
+    }
+
+    .btn-link {
+      color: var(--teal);
+      font-weight: 600;
+      padding: 14px 0;
+      text-decoration: underline;
+      display: inline-block;
+    }
+
+    .btn-link:hover {
+      opacity: 0.8;
+    }
+
+    .btn-small {
+      font-size: 0.95rem;
+      padding: 10px 20px;
+    }
+
+    /* Value Props */
+    .features {
+      padding: 80px 0;
+      background: var(--light);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .feature p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    /* ShareBay Spaces Section */
+    .sharebay-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #f5f3ff 0%, #faf5ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sharebay-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--purple), #c084fc);
+    }
+
+    .sharebay-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .sharebay-badge {
+      display: inline-block;
+      background: var(--purple);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .sharebay-header h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .sharebay-header p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .sharebay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .roommate-card {
+      background: white;
+      border: 2px solid #e9d5ff;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .roommate-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(139, 92, 246, 0.15);
+      border-color: var(--purple);
+    }
+
+    .roommate-profile {
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid #f5f3ff;
+    }
+
+    .profile-pic {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), #c084fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .verified-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      background: #10b981;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .verified-badge svg {
+      width: 14px;
+      height: 14px;
+      fill: white;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+      color: var(--dark);
+    }
+
+    .profile-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: #f5f3ff;
+      color: var(--purple);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .roommate-details {
+      padding: 24px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .detail-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--purple);
+    }
+
+    .roommate-pitch {
+      background: #faf5ff;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #4c1d95;
+      font-style: italic;
+    }
+
+    .roommate-pitch::before {
+      content: '"';
+      font-size: 2rem;
+      color: var(--purple);
+      opacity: 0.3;
+      line-height: 0;
+    }
+
+    .connect-btn {
+      width: 100%;
+      background: var(--purple);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.3s;
+    }
+
+    .connect-btn:hover {
+      background: #7c3aed;
+    }
+
+    .vetting-info {
+      background: white;
+      border: 2px solid #e9d5ff;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 700px;
+      margin: 40px auto 0 auto;
+      text-align: center;
+    }
+
+    .vetting-info h4 {
+      color: var(--purple);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .vetting-info p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Teaser Listings */
+    .teaser-listings {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .teaser-listings h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .coming-soon-note {
+      text-align: center;
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .listing-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .listing-image {
+      height: 200px;
+      background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+      position: relative;
+    }
+
+    .listing-image.blur::after {
+      content: 'PREVIEW';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      opacity: 0.3;
+    }
+
+    .listing-info {
+      padding: 20px;
+    }
+
+    .listing-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .listing-info .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .listing-info .details {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .view-link {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .view-link:hover {
+      text-decoration: underline;
+    }
+
+    .alert-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Image Section */
+    .image-section {
+      min-height: 70vh;
+      background: url('https://images.unsplash.com/photo-1501183638710-841dd1904471') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .image-overlay {
+      background: rgba(15,23,42,0.7);
+      color: white;
+      padding: 40px;
+      max-width: 500px;
+      border-radius: 12px;
+      margin-left: 10%;
+    }
+
+    .image-overlay h2 {
+      margin-bottom: 16px;
+    }
+
+    /* Steps */
+    .steps {
+      padding: 80px 0;
+      background: var(--light);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .step-number {
+      font-size: 2rem;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .contact-form h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-form p {
+      text-align: center;
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .file-upload {
+      border: 2px dashed #e2e8f0;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .file-upload:hover {
+      border-color: var(--purple);
+      background: #faf5ff;
+    }
+
+    .file-upload input[type="file"] {
+      display: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--teal);
+      color: white;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #0f9e8e;
+    }
+
+    .privacy-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--teal);
+      color: white;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 24px;
+    }
+
+    .cta .btn-primary {
+      background: white;
+      color: var(--teal);
+      margin: 0 8px 12px 8px;
+    }
+
+    .cta .btn-primary:hover {
+      background: #f1f5f9;
+    }
+
+    .cta .btn-secondary {
+      border-color: white;
+      color: white;
+      margin: 0 8px 12px 8px;
+    }
+
+    .cta .btn-secondary:hover {
+      background: white;
+      color: var(--teal);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+      background: var(--light);
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: var(--dark);
+    }
+
+    footer .disclaimer {
+      max-width: 800px;
+      margin: 0 auto 16px auto;
+      padding: 20px;
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      color: #92400e;
+      text-align: left;
+    }
+
+    /* AI Chatbot */
+    .chatbot-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+    }
+
+    .chatbot-button {
+      width: 60px;
+      height: 60px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .chatbot-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.5);
+    }
+
+    .chatbot-button svg {
+      width: 30px;
+      height: 30px;
+      fill: white;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #ef4444;
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 100px;
+      right: 24px;
+      width: 380px;
+      height: 550px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chatbot-window.open {
+      display: flex;
+    }
+
+    .chatbot-header {
+      background: var(--teal);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chatbot-header h3 {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chatbot-close {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f8fafc;
+    }
+
+    .chat-message {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-message.bot {
+      justify-content: flex-start;
+    }
+
+    .chat-message.user {
+      justify-content: flex-end;
+    }
+
+    .message-bubble {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+
+    .bot .message-bubble {
+      background: white;
+      border: 1px solid #e2e8f0;
+    }
+
+    .user .message-bubble {
+      background: var(--teal);
+      color: white;
+    }
+
+    .deal-alert {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .deal-alert strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .chatbot-quick-actions {
+      padding: 12px;
+      background: white;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-btn:hover {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+
+    .chatbot-input {
+      padding: 16px;
+      background: white;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chatbot-input input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .chatbot-input input:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .send-btn {
+      background: var(--teal);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .send-btn:hover {
+      background: #0f9e8e;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        padding: 40px 0;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .logo {
+        font-size: 2rem;
+      }
+
+      .buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary, .btn-secondary, .btn-purple, .btn-link {
+        text-align: center;
+        width: 100%;
+      }
+
+      .image-section {
+        min-height: 50vh;
+        padding: 40px 0;
+      }
+
+      .image-overlay {
+        margin: 0 5%;
+        max-width: 90%;
+        padding: 24px;
+      }
+
+      .image-overlay h2 {
+        font-size: 1.5rem;
+      }
+
+      .cta h2 {
+        font-size: 2rem;
+      }
+
+      .teaser-listings h2,
+      .sharebay-header h2 {
+        font-size: 2rem;
+      }
+
+      .contact-form h2 {
+        font-size: 2rem;
+      }
+
+      .listings-grid,
+      .sharebay-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-container {
+        padding: 24px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta .btn-primary,
+      .cta .btn-secondary {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        margin: 8px auto;
+      }
+
+      .chatbot-window {
+        width: calc(100vw - 32px);
+        right: 16px;
+        bottom: 90px;
+        height: 500px;
+      }
+
+      .chatbot-button {
+        right: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .listing-info h3 {
+        font-size: 1.1rem;
+      }
+
+      .listing-info .price {
+        font-size: 1.3rem;
+      }
+
+      .roommate-profile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="logo">HiveLease</div>
+      <p style="font-size: 0.95rem; color: var(--gray); margin-top: -8px; margin-bottom: 24px; font-style: italic;">buzzing with the best listings</p>
+      <h1>Bay Area Rentals & Roommates — No Fees, No Scams</h1>
+      <p>Find or list apartments, rooms & shares in Oakland, SF, Berkeley. Real-time deal alerts. Join the waitlist—spots filling fast!</p>
+      <div class="buttons">
+        <a href="#" class="btn-primary">List Your Place Free</a>
+        <a href="#" class="btn-secondary">Start Searching</a>
+        <a href="#sharebay" class="btn-purple">Find Roommates</a>
+      </div>
+      <a href="#signup" class="btn-link">Get on the list →</a>
+      <p style="color: var(--purple); font-weight: 600; margin-top: 16px;">First 200 sign-ups get priority access & exclusive alerts!</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature">
+        <h3>All Bay Area Rentals</h3>
+        <p>No bouncing between platforms. Everything lives in one clean place.</p>
+      </div>
+      <div class="feature">
+        <h3>Fast & Free Listings</h3>
+        <p>Post your rental in minutes. No hidden fees. No clutter.</p>
+      </div>
+      <div class="feature">
+        <h3>Designed for the Bay</h3>
+        <p>SF, Oakland, San Jose, and beyond — built local, not generic.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ShareBay Spaces Section -->
+  <section class="sharebay-section" id="sharebay">
+    <div class="container">
+      <div class="sharebay-header">
+        <span class="sharebay-badge">🏠 ShareBay Spaces</span>
+        <h2>Find Your Perfect Roommate</h2>
+        <p>Verified profiles, real people, Bay Area vibes. Whether you need a room or have one to share.</p>
+      </div>
+
+      <div class="sharebay-grid">
+        <!-- Roommate Card 1 -->
+        <div class="roommate-card">
+          <div class="roommate-profile">
+            <div class="profile-pic">
+              AJ
+              <div class="verified-badge">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="profile-info">
+              <h3>Alex J., 28</h3>
+              <p style="font-size: 0.9rem; color: var(--gray);">Tech • Oakland</p>
+              <div class="profile-tags">
+                <span class="tag">Clean</span>
+                <span class="tag">420-friendly</span>
+                <span class="tag">Night owl</span>
+              </div>
+            </div>
+          </div>
+          <div class="roommate-details">
+            <div class="detail-row">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span>Looking for: Room in Oakland near BART</span>
+            </div>
+            <div class="detail-row">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+              <span>Budget: $1,200-1,500/mo</span>
+            </div>
+            <div class="roommate-pitch">
+              Software engineer in Oakland. Big on East Bay cooking and board games. Seeking chill, respectful vibes—quiet nights but open to occasional hangs.
+            </div>
+            <button class="connect-btn" onclick="alert('Coming soon! Sign up to get early access.')">Connect with Alex</button>
+          </div>
+        </div>
+
+        <!-- Roommate Card 2 -->
+        <div class="roommate-card">
+          <div class="roommate-profile">
+            <div class="profile-pic">
+              MC
+              <div class="verified-badge">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="profile-info">
+              <h3>Maria C., 25</h3>
+              <p style="font-size: 0.9rem; color: var(--gray);">Designer • SF</p>
+              <div class="profile-tags">
+                <span class="tag">LGBTQ+ friendly</span>
+                <span class="tag">Plants</span>
+                <span class="tag">Early bird</span>
+              </div>
+            </div>
+          </div>
+          <div class="roommate-details">
+            <div class="detail-row">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span>Has: Room available in Mission, SF</span>
+            </div>
+            <div class="detail-row">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+              <span>Rent: $1,400/mo • Move-in: March 1</span>
+            </div>
+            <div class="roommate-pitch">
+              Designer in the Mission. Mission vibes with plants everywhere and a tidy space. Looking for easygoing roommate who loves coffee chats and doesn't mind creative mess once in a while.
+            </div>
+            <button class="connect-btn" onclick="alert('Coming soon! Sign up to get early access.')">Connect with Maria</button>
+          </div>
+        </div>
+
+        <!-- Roommate Card 3 -->
+        <div class="roommate-card">
+          <div class="roommate-profile">
+            <div class="profile-pic">
+              DK
+              <div class="verified-badge">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="profile-info">
+              <h3>David K., 30</h3>
+              <p style="font-size: 0.9rem; color: var(--gray);">Nurse • Berkeley</p>
+              <div class="profile-tags">
+                <span class="tag">Pet owner (cat)</span>
+                <span class="tag">Gym rat</span>
+                <span class="tag">Quiet</span>
+              </div>
+            </div>
+          </div>
+          <div class="roommate-details">
+            <div class="detail-row">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span>Looking for: Room in Berkeley/Oakland</span>
+            </div>
+            <div class="detail-row">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+              </svg>
+              <span>Budget: $1,000-1,300/mo</span>
+            </div>
+            <div class="roommate-pitch">
+              Berkeley night shifts, quiet days, gym evenings. Cat dad (Luna approved). Need pet-friendly, schedule-respecting match.
+            </div>
+            <button class="connect-btn" onclick="alert('Coming soon! Sign up to get early access.')">Connect with David</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vetting-info">
+        <h4>✓ How ShareBay Spaces Works</h4>
+        <p>All roommate profiles require a verified selfie and a short "Why I'm a good roommate" pitch. While we don't screen applicants, this helps you make informed decisions. Always meet in public first and trust your instincts. Safety is your responsibility.</p>
+      </div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <a href="#signup" class="btn-purple">Post Your Room or Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Section -->
+  <section class="image-section">
+    <div class="image-overlay">
+      <h2>From studios to skyline views</h2>
+      <p>Whether you're renting out or searching, HiveLease keeps it simple and focused.</p>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps">
+    <div class="container">
+      <div class="steps-grid">
+        <div>
+          <div class="step-number">1</div>
+          <h3>List or Search</h3>
+          <p>Post your rental or browse verified listings.</p>
+        </div>
+        <div>
+          <div class="step-number">2</div>
+          <h3>Connect Instantly</h3>
+          <p>Message landlords or renters directly.</p>
+        </div>
+        <div>
+          <div class="step-number">3</div>
+          <h3>Move Faster</h3>
+          <p>No noise. Just real options.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 24px;">
+        <a href="#signup" class="btn-primary btn-small">Join Early List</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser Listings -->
+  <section class="teaser-listings">
+    <div class="container">
+      <h2>Coming Soon</h2>
+      <p class="coming-soon-note">Sign up for alerts when these listings drop:</p>
+      <div class="listings-grid">
+        <div class="listing-card">
+          <div class="listing-image blur"></div>
+          <div class="listing-info">
+            <h3>1-Bed in Oakland</h3>
+            <p class="price">$2,450/mo</p>
+            <p class="details">Pet-friendly • Nice skyline view • Parking • Recent adjustment—below trend!</p>
+            <a href="#signup" class="view-link">Sign up for alerts when this drops! →</a>
+            <span class="alert-badge">Get notified</span>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-image blur"></div>
+          <div class="listing-info">
+            <h3>Studio in Oakland</h3>
+            <p class="price">$2,100/mo</p>
+            <p class="details">Walk to BART • Available soon • Pretty good deal</p>
+            <a href="#signup" class="view-link">Sign up for alerts when this drops! →</a>
+            <span class="alert-badge">Get notified</span>
+          </div>
+        </div>
+        <div class="listing-card">
+          <div class="listing-image blur"></div>
+          <div class="listing-info">
+            <h3>2BR in San Francisco</h3>
+            <p class="price">$4,200/mo</p>
+            <p class="details">Near transit • In-unit laundry • Competitive in hot market</p>
+            <a href="#signup" class="view-link">Sign up for alerts when this drops! →</a>
+            <span class="alert-badge">Get notified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact-form" id="signup">
+    <div class="container">
+      <h2>Stay in the loop</h2>
+      <p>Sign up to hear about new listings in your area first.</p>
+      <div class="form-container">
+        <div class="success-message" id="successMessage" style="display: none; background: #10b981; color: white; padding: 16px; border-radius: 8px; text-align: center; margin-bottom: 20px; font-weight: 600;">
+          ✓ Thanks for signing up! We'll be in touch soon.
+        </div>
+        <div class="error-message" id="errorMessage" style="display: none; background: #ef4444; color: white; padding: 16px; border-radius: 8px; text-align: center; margin-bottom: 20px; font-weight: 600;">
+          Something went wrong. Please try again.
+        </div>
+        
+        <form id="signupForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+          
+          <!-- Roommate Checkbox -->
+          <div class="form-group" style="margin-top: 24px;">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 16px; background: #faf5ff; border: 2px solid #e9d5ff; border-radius: 8px; cursor: pointer;" onclick="toggleRoommateSection()">
+              <input type="checkbox" id="lookingForRoommate" name="lookingForRoommate" style="width: 24px; height: 24px; cursor: pointer; accent-color: var(--purple);">
+              <label for="lookingForRoommate" style="cursor: pointer; font-weight: 600; color: var(--purple); flex: 1; margin: 0;">Looking for a roommate? (Optional)</label>
+            </div>
+          </div>
+          
+          <!-- Optional Roommate Section (Hidden by default) -->
+          <div id="roommateSection" style="display: none; margin-top: 32px; padding-top: 32px; border-top: 2px solid #f5f3ff;">
+            <div class="form-group">
+              <div class="file-upload" onclick="document.getElementById('selfie').click()">
+                <input type="file" id="selfie" name="selfie" accept="image/*">
+                <p style="color: var(--purple); font-weight: 600; margin-bottom: 8px;">Upload Profile Selfie</p>
+                <p style="font-size: 0.85rem; color: var(--gray);">Help others know who you are</p>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="roommatePitch">Why you're a good roommate (Optional)</label>
+              <textarea id="roommatePitch" name="roommatePitch" placeholder="Tell us about your lifestyle, habits, and what you're looking for in a living situation..."></textarea>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-submit" id="submitBtn">Get on the Waitlist</button>
+          <p style="text-align: center; margin-top: 12px; font-size: 0.9rem; color: var(--gray);">Join 300+ Bay waitlisters</p>
+          <p style="text-align: center; margin-top: 16px; font-weight: 600; color: var(--teal);">First 100 people who sign up will get early access to listings before we open to everyone</p>
+          <p class="privacy-note">We respect your privacy—no spam, ever.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to find your place?</h2>
+    <a href="#" class="btn-primary">List Your Place Free</a>
+    <a href="#" class="btn-secondary">Start Searching</a>
+    <div style="margin-top: 24px;">
+      <a href="#signup" class="btn-secondary">Join the Waitlist</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="disclaimer">
+      <strong>Important Safety Disclaimer:</strong> HiveLease is a user-posted listing platform only. We do not verify listings, authenticate users, screen tenants, or process rental applications. All communication and transactions occur directly between renters and landlords. Users are responsible for verifying all information and exercising caution when meeting in person or sharing personal information. Always meet in public places, never send money before viewing a property, and trust your instincts. HiveLease assumes no liability for the accuracy of listings or interactions between users.
+    </div>
+    <p>© 2026 HiveLease. Built for the Bay.</p>
+  </footer>
+
+  <!-- AI Chatbot -->
+  <div class="chatbot-container">
+    <div class="chatbot-button" onclick="toggleChatbot()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3 .97 4.29L2 22l5.71-.97C9 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.38 0-2.69-.31-3.86-.86l-.28-.15-2.93.5.5-2.93-.15-.28C4.31 14.69 4 13.38 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4-10H8v2h8v-2zm0 3H8v2h8v-2z"/>
+      </svg>
+      <div class="notification-badge">3</div>
+    </div>
+
+    <div class="chatbot-window" id="chatbotWindow">
+      <div class="chatbot-header">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+          </svg>
+          Deal Alerts & Pricing
+        </h3>
+        <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+      </div>
+
+      <div class="chatbot-messages" id="chatMessages">
+        <div class="chat-message bot">
+          <div class="message-bubble">
+            Hey! I've been tracking Bay Area rentals. Here's what I'm seeing:
+            <div class="deal-alert">
+              <strong>🔥 Value Alert</strong>
+              Oakland 2BR near Lake Merritt — $3,050/mo (below avg trend, pet-friendly!)
+            </div>
+            <div class="deal-alert">
+              <strong>SF Mission</strong>
+              Studio in SF Mission — $2,650/mo (value in tight market)
+            </div>
+            <div class="deal-alert">
+              <strong>Berkeley</strong>
+              1BR in Berkeley — $2,550/mo (steady near BART)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chatbot-quick-actions">
+        <button class="quick-btn" onclick="sendQuickMessage('Oakland deals')">Oakland Deals</button>
+        <button class="quick-btn" onclick="sendQuickMessage('SF prices')">SF Prices</button>
+        <button class="quick-btn" onclick="sendQuickMessage('Pet-friendly')">Pet-Friendly</button>
+        <button class="quick-btn" onclick="sendQuickMessage('Price drops')">Price Drops</button>
+      </div>
+
+      <div class="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Ask about pricing, promos..." onkeypress="handleEnter(event)">
+        <button class="send-btn" onclick="sendMessage()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleChatbot() {
+      const window = document.getElementById('chatbotWindow');
+      window.classList.toggle('open');
+      
+      if (window.classList.contains('open')) {
+        document.querySelector('.notification-badge').style.display = 'none';
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      
+      if (message) {
+        addMessage(message, 'user');
+        input.value = '';
+        
+        setTimeout(() => {
+          handleBotResponse(message);
+        }, 800);
+      }
+    }
+
+    function sendQuickMessage(msg) {
+      addMessage(msg, 'user');
+      setTimeout(() => {
+        handleBotResponse(msg);
+      }, 800);
+    }
+
+    function handleEnter(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    function addMessage(text, sender) {
+      const messagesDiv = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `chat-message ${sender}`;
+      
+      const bubble = document.createElement('div');
+      bubble.className = 'message-bubble';
+      bubble.textContent = text;
+      
+      messageDiv.appendChild(bubble);
+      messagesDiv.appendChild(messageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function handleBotResponse(userMessage) {
+      const msg = userMessage.toLowerCase();
+      let response = '';
+      
+      if (msg.includes('oakland')) {
+        response = `<div class="deal-alert"><strong>Oakland</strong>
+What I'm seeing lately:<br>
+1BR: Avg $2,450/mo (stable)<br>
+2BR: around $3,100/mo<br><br>
+<strong>One to check out:</strong> 2BR near Lake Merritt for $3,050 (below avg)</div>`;
+      } else if (msg.includes('sf') || msg.includes('francisco')) {
+        response = `<div class="deal-alert"><strong>SF Prices</strong>
+Here's what's out there:<br>
+Studios: $2,200-2,900<br>
+1BR: $3,000-3,600<br>
+2BR: $3,700-4,900<br><br>
+Mission studio at $2,650 isn't terrible compared to what else is available</div>`;
+      } else if (msg.includes('pet')) {
+        response = `<div class="deal-alert"><strong>Pet-Friendly</strong>
+Found 12 places that allow pets:<br><br>
+• Oakland 2BR - $3,050<br>
+• SF Sunset 1BR - $3,400<br>
+• Berkeley Studio - $2,000<br><br>
+Want me to let you know when new pet-friendly spots come up?</div>`;
+      } else if (msg.includes('price drop') || msg.includes('deals')) {
+        response = `<div class="deal-alert"><strong>What I'm Seeing</strong>
+Oakland 2BR: Some around $3,000-3,100 (below avg)<br>
+SF 1BR: Mostly $3,200-3,500<br>
+Berkeley Studio: $2,200-2,300<br><br>
+Best deals are usually just below average since vacancies are low (~5% in SF). Want updates when they pop up?</div>`;
+      } else {
+        response = `I can help with:<br>
+• Current pricing in different areas<br>
+• Letting you know about deals<br>
+• Comparing neighborhoods<br>
+• Pet-friendly places<br><br>
+Try asking about "Oakland deals" or "SF prices"`;
+      }
+      
+      const messagesDiv = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'chat-message bot';
+      
+      const bubble = document.createElement('div');
+      bubble.className = 'message-bubble';
+      bubble.innerHTML = response;
+      
+      messageDiv.appendChild(bubble);
+      messagesDiv.appendChild(messageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    // Formspree URL
+    const FORMSPREE_URL = 'https://formspree.io/f/xreazolq';
+
+    // Toggle roommate section
+    function toggleRoommateSection() {
+      const checkbox = document.getElementById('lookingForRoommate');
+      const section = document.getElementById('roommateSection');
+      
+      checkbox.checked = !checkbox.checked;
+      
+      if (checkbox.checked) {
+        section.style.display = 'block';
+      } else {
+        section.style.display = 'none';
+      }
+    }
+
+    // Handle form submission
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const successMsg = document.getElementById('successMessage');
+      const errorMsg = document.getElementById('errorMessage');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+      
+      const formData = new FormData(this);
+      
+      // Add checkbox value to formData
+      formData.set('lookingForRoommate', document.getElementById('lookingForRoommate').checked ? 'Yes' : 'No');
+      
+      try {
+        // Submit to Formspree
+        const response = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          successMsg.style.display = 'block';
+          document.getElementById('signupForm').reset();
+          document.getElementById('roommateSection').style.display = 'none';
+          
+          setTimeout(() => {
+            successMsg.style.display = 'none';
+          }, 5000);
+        } else {
+          throw new Error('Form submission failed');
+        }
+        
+      } catch (error) {
+        console.error('Error:', error);
+        errorMsg.style.display = 'block';
+        
+        setTimeout(() => {
+          errorMsg.style.display = 'none';
+        }, 5000);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get on the Waitlist';
+      }
+    });
+
+    // File upload preview
+    document.getElementById('selfie')?.addEventListener('change', function(e) {
+      const fileName = e.target.files[0]?.name;
+      if (fileName) {
+        const uploadDiv = this.parentElement;
+        uploadDiv.innerHTML = `
+          <input type="file" id="selfie" name="selfie" accept="image/*">
+          <p style="color: var(--purple); font-weight: 600; margin-bottom: 8px;">✓ ${fileName}</p>
+          <p style="font-size: 0.85rem; color: var(--gray);">Click to change</p>
+        `;
+        uploadDiv.onclick = () => document.getElementById('selfie').click();
+      }
+    });
+
+    setInterval(() => {
+      const badge = document.querySelector('.notification-badge');
+      if (badge && badge.style.display !== 'none') {
+        badge.style.animation = 'none';
+        setTimeout(() => {
+          badge.style.animation = 'pulse 2s infinite';
+        }, 10);
+      }
+    }, 30000);
+
+    // File upload preview
+    document.getElementById('selfie')?.addEventListener('change', function(e) {
+      const fileName = e.target.files[0]?.name;
+      if (fileName) {
+        const uploadDiv = this.parentElement;
+        uploadDiv.innerHTML = `
+          <p style="color: var(--purple); font-weight: 600; margin-bottom: 8px;">✓ ${fileName}</p>
+          <p style="font-size: 0.85rem; color: var(--gray);">Click to change</p>
+        `;
+        uploadDiv.onclick = () => document.getElementById('selfie').click();
+      }
+    });
+  </script>
+
+</body>
+</html>
